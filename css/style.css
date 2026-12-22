@@ -301,10 +301,22 @@ body.dimmed {
   transition: all 0.3s ease;
 }
 
-#resultsChart {
-  width: 400px;     /* half-ish size */
-  height: 400px;
+/* BATTLE RESULTS */
+#results-section {
+  text-align: center;
   margin: 40px auto;
+  padding: 20px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  margin: 20px auto;
+}
+
+#resultsChart {
   display: block;
 }
 
