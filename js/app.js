@@ -32,9 +32,10 @@ if (!window.YT) {
 
 const battlesData = [
   { original: "gJt1xSRmgfQ", cover: "ved4B_4DBrc" },
-  { original: "5rW5vXAVDOg", cover: "5rW5vXAVDOg" },
+  { original: "8bw5h-WPYBQ", cover: "HcRQiNHrsoQ" },
   { original: "C9wp6BRdqZU", cover: "CWbXb7YxLNw" },
-  { original: "RO8yzOTNYqs", cover: "RO8yzOTNYqs" },
+  { original: "lnvXl2XDnZs", cover: "efctwrcovJQ" },
+  { original: "naoknj1ebqI", cover: "5EOFnnBQjp8" },
 ];
 
 // ==============================
@@ -43,14 +44,22 @@ const battlesData = [
 // ❌ OLD: used battles (empty at load time)
 // ✅ NEW: use battlesData instead
 
-let savedVotes = localStorage.getItem('musicVotes');
+let savedVotes = [];
 
-if (savedVotes) {
-  votes = JSON.parse(savedVotes);
-} else {
-  votes = battlesData.map(() => ({ original: 0, cover: 0 })); // ✅ FIXED
+try {
+  const storedVotes = JSON.parse(localStorage.getItem('musicVotes'));
+
+  if (Array.isArray(storedVotes)) {
+    savedVotes = storedVotes;
+  }
+} catch (error) {
+  console.warn("Unable to load saved votes:", error);
 }
 
+votes = battlesData.map((battle, index) => ({
+  original: savedVotes[index]?.original ?? 0,
+  cover: savedVotes[index]?.cover ?? 0
+}));
 // ==============================
 // YOUTUBE SETUP
 // ==============================
@@ -80,12 +89,12 @@ function onPlayerReady() {
 
 function onYouTubeIframeAPIReady() {
   originalPlayer = new YT.Player('ytOriginal', {
-    playerVars: { playsinline: 1, autoplay: 0 },
+    playerVars: { playsinline: 1, autoplay: 0, origin: window.location.origin },
     events: { onReady: onPlayerReady }
   });
 
   coverPlayer = new YT.Player('ytCover', {
-    playerVars: { playsinline: 1, autoplay: 0 },
+    playerVars: { playsinline: 1, autoplay: 0, origin: window.location.origin },
     events: { onReady: onPlayerReady }
   });
 }
@@ -204,6 +213,7 @@ function nextBattle() {
   votingEnabled = false;
 
   currentBattle++;
+  console.log("Advancing to battle index:", currentBattle);
 
   if (currentBattle >= battlesData.length) {
     console.log("All battles complete");
