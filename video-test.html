@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8trackVinyl Video Tester</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #3e2f1c;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    input, button {
+      padding: 12px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    #player {
+      display: block;
+      margin: 20px auto;
+      max-width: 100%;
+    }
+
+    #status {
+      font-size: 20px;
+      font-weight: bold;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>8trackVinyl</h1>
+  <h2>YouTube Video Compatibility Tester</h2>
+
+  <input id="videoId" placeholder="Enter YouTube video ID">
+  <button id="testButton" disabled>Test Video</button>
+
+  <p id="status">Initializing YouTube player...</p>
+
+  <div id="player"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    let player;
+
+    function report(message, color = "white") {
+      const status = document.getElementById("status");
+      status.textContent = message;
+      status.style.color = color;
+    }
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("player", {
+        height: "360",
+        width: "640",
+        playerVars: {
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: () => {
+            document.getElementById("testButton").disabled = false;
+            report("Ready to test.");
+          },
+          onStateChange: handleStateChange,
+          onError: handleError
+        }
+      });
+    }
+
+    function testVideo() {
+      const id = document.getElementById("videoId").value.trim();
+
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+        report("8bw5h-WPYBQ", "#ff7777");
+        return;
+      }
+
+      report("Testing video...");
+
+      player.loadVideoById({
+        videoId: id,
+        startSeconds: 30
+      });
+    }
+
+    function handleStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        report("PASS: Embedded playback successful!", "#90ee90");
+      }
+    }
+
+    function handleError(event) {
+      const errors = {
+        2: "Invalid video ID",
+        5: "Playback error",
+        100: "Video removed or private",
+        101: "Embedding prohibited by owner",
+        150: "Embedding prohibited by owner",
+        153: "Missing client identification"
+      };
+
+      report(
+        "FAIL: Error " + event.data + " — " +
+        (errors[event.data] || "Unknown error"),
+        "#ff7777"
+      );
+    }
+
+    document.getElementById("testButton")
+      .addEventListener("click", testVideo);
+  </script>
+
+</body>
+</html>

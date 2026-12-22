@@ -40,6 +40,7 @@
       <button id="vote-cover">Vote Cover</button>
       <button id="play-cover">Test Cover</button>
     </div>
+  </div>
 
   <!-- YouTube Players -->
   <div id="ytOriginal"></div>
@@ -115,6 +116,21 @@
     </div>
   </section>
 
+  <!-- Battle 5 - Lucy in the Sky with Diamonds -->
+  <section class="battle" data-battle="4">
+    <div class="song original">
+      <img class="original-img" src="img/Beatles.jpg"
+           alt="The Beatles">
+      <h3>Original</h3>
+    </div>
+
+    <div class="song cover">
+      <img class="cover-img" src="img/Elton.jpg"
+           alt="Elton John">
+      <h3>Cover</h3>
+    </div>
+  </section>
+
 </main>
 
 <!-- Swiper JS -->
@@ -149,7 +165,12 @@ new Swiper('.swiper', {
 
 <script src="js/app.js"></script>
 
-<canvas id="resultsChart"></canvas>
+<section id="results-section" hidden>
+  <h2>Battle Results</h2>
+  <div class="chart-container">
+    <canvas id="resultsChart"></canvas>
+  </div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
